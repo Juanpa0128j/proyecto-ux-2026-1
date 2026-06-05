@@ -1,0 +1,156 @@
+# tetris_remake.brick
+# Version inclusiva de Tetris para BrickScript.
+
+GAME_TYPE TETRIS
+
+GAME_GRID (10, 20)
+COLOR_CONTRAST HIGH
+PATTERN_TYPE STRIPES
+TICK_MULTIPLIER 2
+CELL_SIZE 28
+AUDIO_FEEDBACK ON
+FREQ_SCALE 900
+TEXT_SIZE 15
+DANGER_ALERT ON
+BOARD_SCANNER ON
+
+ACCESSIBILITY
+  AUDIO_FEEDBACK = ON
+  FREQ_SCALE = 900 HZ
+  HIGH_CONTRAST = ON
+  RENDER_MODE = PATTERN
+END
+
+COMPONENT I_PIECE { color: CYAN, forma: SQUARE, textura: STRIPES }
+COMPONENT O_PIECE { color: YELLOW, forma: SQUARE, textura: GRID }
+COMPONENT T_PIECE { color: MAGENTA, forma: SQUARE, textura: DOTS }
+COMPONENT L_PIECE { color: ORANGE, forma: SQUARE, textura: STRIPES }
+COMPONENT J_PIECE { color: BLUE, forma: SQUARE, textura: STRIPES }
+COMPONENT S_PIECE { color: GREEN, forma: SQUARE, textura: DOTS }
+COMPONENT Z_PIECE { color: RED, forma: SQUARE, textura: DOTS }
+
+# --- Definicion de las Piezas ---
+DEFINE SHAPE I_PIECE:
+  STATE 1:
+    [0, 1, 0, 0]
+    [0, 1, 0, 0]
+    [0, 1, 0, 0]
+    [0, 1, 0, 0]
+  STATE 2:
+    [0, 0, 0, 0]
+    [1, 1, 1, 1]
+    [0, 0, 0, 0]
+    [0, 0, 0, 0]
+END
+
+DEFINE SHAPE O_PIECE:
+  STATE 1:
+    [1, 1]
+    [1, 1]
+END
+
+DEFINE SHAPE T_PIECE:
+  STATE 1:
+    [0, 1, 0]
+    [1, 1, 1]
+    [0, 0, 0]
+  STATE 2:
+    [0, 1, 0]
+    [0, 1, 1]
+    [0, 1, 0]
+  STATE 3:
+    [0, 0, 0]
+    [1, 1, 1]
+    [0, 1, 0]
+  STATE 4:
+    [0, 1, 0]
+    [1, 1, 0]
+    [0, 1, 0]
+END
+
+DEFINE SHAPE L_PIECE:
+  STATE 1:
+    [0, 1, 0]
+    [0, 1, 0]
+    [0, 1, 1]
+  STATE 2:
+    [0, 0, 0]
+    [1, 1, 1]
+    [1, 0, 0]
+  STATE 3:
+    [1, 1, 0]
+    [0, 1, 0]
+    [0, 1, 0]
+  STATE 4:
+    [0, 0, 1]
+    [1, 1, 1]
+    [0, 0, 0]
+END
+
+DEFINE SHAPE J_PIECE:
+  STATE 1:
+    [0, 1, 0]
+    [0, 1, 0]
+    [1, 1, 0]
+  STATE 2:
+    [1, 0, 0]
+    [1, 1, 1]
+    [0, 0, 0]
+  STATE 3:
+    [0, 1, 1]
+    [0, 1, 0]
+    [0, 1, 0]
+  STATE 4:
+    [0, 0, 0]
+    [1, 1, 1]
+    [0, 0, 1]
+END
+
+DEFINE SHAPE S_PIECE:
+  STATE 1:
+    [0, 1, 1]
+    [1, 1, 0]
+    [0, 0, 0]
+  STATE 2:
+    [0, 1, 0]
+    [0, 1, 1]
+    [0, 0, 1]
+END
+
+DEFINE SHAPE Z_PIECE:
+  STATE 1:
+    [1, 1, 0]
+    [0, 1, 1]
+    [0, 0, 0]
+  STATE 2:
+    [0, 0, 1]
+    [0, 1, 1]
+    [0, 1, 0]
+END
+
+# --- Logica y Reglas ---
+ON START:
+  SPAWN RANDOM_SHAPE
+END
+
+ON TICK:
+  MOVE CURRENT_PIECE DOWN
+END
+
+ON LINE_CLEAR:
+  INCREASE_SCORE 100
+END
+
+# --- Controles ---
+ON KEY_LEFT:
+  MOVE CURRENT_PIECE LEFT
+END
+ON KEY_RIGHT:
+  MOVE CURRENT_PIECE RIGHT
+END
+ON KEY_DOWN:
+  MOVE CURRENT_PIECE DOWN
+END
+ON KEY_UP:
+  ROTATE CURRENT_PIECE
+END

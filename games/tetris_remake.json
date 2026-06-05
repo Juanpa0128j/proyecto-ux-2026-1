@@ -1,0 +1,466 @@
+{
+  "shapes": {
+    "Z_PIECE": [
+      [
+        [
+          1, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          0, 
+          1
+        ], 
+        [
+          0, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ]
+      ]
+    ], 
+    "S_PIECE": [
+      [
+        [
+          0, 
+          1, 
+          1
+        ], 
+        [
+          1, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          0, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          1
+        ]
+      ]
+    ], 
+    "L_PIECE": [
+      [
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          1
+        ]
+      ], 
+      [
+        [
+          0, 
+          0, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          1
+        ], 
+        [
+          1, 
+          0, 
+          0
+        ]
+      ], 
+      [
+        [
+          1, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          0, 
+          1
+        ], 
+        [
+          1, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          0
+        ]
+      ]
+    ], 
+    "J_PIECE": [
+      [
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          0
+        ]
+      ], 
+      [
+        [
+          1, 
+          0, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          0, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          1
+        ]
+      ]
+    ], 
+    "T_PIECE": [
+      [
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          0, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          1, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0
+        ]
+      ]
+    ], 
+    "I_PIECE": [
+      [
+        [
+          0, 
+          1, 
+          0, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0, 
+          0
+        ], 
+        [
+          0, 
+          1, 
+          0, 
+          0
+        ]
+      ], 
+      [
+        [
+          0, 
+          0, 
+          0, 
+          0
+        ], 
+        [
+          1, 
+          1, 
+          1, 
+          1
+        ], 
+        [
+          0, 
+          0, 
+          0, 
+          0
+        ], 
+        [
+          0, 
+          0, 
+          0, 
+          0
+        ]
+      ]
+    ], 
+    "O_PIECE": [
+      [
+        [
+          1, 
+          1
+        ], 
+        [
+          1, 
+          1
+        ]
+      ]
+    ]
+  }, 
+  "tipo_juego": "TETRIS", 
+  "config": {
+    "color_contrast": "HIGH", 
+    "pattern_type": "STRIPES", 
+    "audio_feedback": "ON", 
+    "grid_size": [
+      10, 
+      20
+    ], 
+    "cell_size": 28, 
+    "accessibility": "ON", 
+    "danger_alert": "ON", 
+    "board_scanner": "ON", 
+    "freq_scale": 900, 
+    "components": {
+      "Z_PIECE": {
+        "color": "RED", 
+        "pattern": "DOTS", 
+        "shape": "SQUARE"
+      }, 
+      "S_PIECE": {
+        "color": "GREEN", 
+        "pattern": "DOTS", 
+        "shape": "SQUARE"
+      }, 
+      "L_PIECE": {
+        "color": "ORANGE", 
+        "pattern": "STRIPES", 
+        "shape": "SQUARE"
+      }, 
+      "J_PIECE": {
+        "color": "BLUE", 
+        "pattern": "STRIPES", 
+        "shape": "SQUARE"
+      }, 
+      "T_PIECE": {
+        "color": "MAGENTA", 
+        "pattern": "DOTS", 
+        "shape": "SQUARE"
+      }, 
+      "I_PIECE": {
+        "color": "CYAN", 
+        "pattern": "STRIPES", 
+        "shape": "SQUARE"
+      }, 
+      "O_PIECE": {
+        "color": "YELLOW", 
+        "pattern": "GRID", 
+        "shape": "SQUARE"
+      }
+    }, 
+    "text_size": 15, 
+    "tick_multiplier": 2, 
+    "render_mode": "PATTERN"
+  }, 
+  "events": {
+    "ON_KEY_DOWN": [
+      {
+        "params": [
+          "DOWN"
+        ], 
+        "accion": "MOVE", 
+        "objeto": "CURRENT_PIECE"
+      }
+    ], 
+    "ON_KEY_UP": [
+      {
+        "params": [], 
+        "accion": "ROTATE", 
+        "objeto": "CURRENT_PIECE"
+      }
+    ], 
+    "ON_TICK": [
+      {
+        "params": [
+          "DOWN"
+        ], 
+        "accion": "MOVE", 
+        "objeto": "CURRENT_PIECE"
+      }
+    ], 
+    "ON_LINE_CLEAR": [
+      {
+        "params": [], 
+        "accion": "INCREASE_SCORE", 
+        "objeto": "100"
+      }
+    ], 
+    "ON_START": [
+      {
+        "params": [], 
+        "accion": "SPAWN", 
+        "objeto": "RANDOM_SHAPE"
+      }
+    ], 
+    "ON_KEY_RIGHT": [
+      {
+        "params": [
+          "RIGHT"
+        ], 
+        "accion": "MOVE", 
+        "objeto": "CURRENT_PIECE"
+      }
+    ], 
+    "ON_KEY_LEFT": [
+      {
+        "params": [
+          "LEFT"
+        ], 
+        "accion": "MOVE", 
+        "objeto": "CURRENT_PIECE"
+      }
+    ]
+  }
+}

@@ -1,0 +1,139 @@
+{
+  "tipo_juego": "SNAKE",
+  "config": {
+    "grid_size": [
+      16,
+      16
+    ],
+    "color_contrast": "HIGH",
+    "pattern_type": "DOTS",
+    "tick_multiplier": 3,
+    "cell_size": 30,
+    "audio_feedback": "ON",
+    "freq_scale": 900,
+    "text_size": 15,
+    "danger_alert": "ON",
+    "proximity_audio": "ON",
+    "accessibility": "ON",
+    "render_mode": "PATTERN",
+    "components": {
+      "SNAKE_HEAD": {
+        "color": "YELLOW",
+        "shape": "CIRCLE",
+        "pattern": "DOTS"
+      },
+      "SNAKE_BODY": {
+        "color": "CYAN",
+        "shape": "SQUARE",
+        "pattern": "SOLID"
+      },
+      "FOOD": {
+        "color": "WHITE",
+        "shape": "CROSS",
+        "pattern": "SOLID"
+      }
+    }
+  },
+  "shapes": {
+    "PIXEL": [
+      [
+        [
+          1
+        ]
+      ]
+    ]
+  },
+  "events": {
+    "ON_START": [
+      {
+        "accion": "SPAWN",
+        "objeto": "PLAYER",
+        "params": [
+          [
+            8,
+            8
+          ]
+        ]
+      },
+      {
+        "accion": "SPAWN",
+        "objeto": "FOOD",
+        "params": [
+          "RANDOM"
+        ]
+      }
+    ],
+    "ON_TICK": [
+      {
+        "accion": "MOVE",
+        "objeto": "PLAYER",
+        "params": [
+          "FORWARD"
+        ]
+      }
+    ],
+    "ON_EAT_FOOD": [
+      {
+        "accion": "INCREASE_SCORE",
+        "objeto": "10",
+        "params": []
+      },
+      {
+        "accion": "GROW",
+        "objeto": "PLAYER",
+        "params": [
+          "1"
+        ]
+      },
+      {
+        "accion": "SPAWN",
+        "objeto": "FOOD",
+        "params": [
+          "RANDOM"
+        ]
+      }
+    ],
+    "ON_COLLISION_WALL": [
+      {
+        "accion": "GAME_OVER",
+        "objeto": null,
+        "params": []
+      }
+    ],
+    "ON_COLLISION_SELF": [
+      {
+        "accion": "GAME_OVER",
+        "objeto": null,
+        "params": []
+      }
+    ],
+    "ON_KEY_UP": [
+      {
+        "accion": "SET_DIRECTION",
+        "objeto": "UP",
+        "params": []
+      }
+    ],
+    "ON_KEY_DOWN": [
+      {
+        "accion": "SET_DIRECTION",
+        "objeto": "DOWN",
+        "params": []
+      }
+    ],
+    "ON_KEY_LEFT": [
+      {
+        "accion": "SET_DIRECTION",
+        "objeto": "LEFT",
+        "params": []
+      }
+    ],
+    "ON_KEY_RIGHT": [
+      {
+        "accion": "SET_DIRECTION",
+        "objeto": "RIGHT",
+        "params": []
+      }
+    ]
+  }
+}

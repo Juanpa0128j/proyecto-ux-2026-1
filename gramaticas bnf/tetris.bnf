@@ -1,7 +1,26 @@
-<programa> ::= <tipo_juego> <grid> <definiciones> <eventos>
+<programa> ::= <tipo_juego> <grid> <config_ux_opcional> <definiciones> <eventos>
 
 <tipo_juego> ::= "GAME_TYPE" "TETRIS"
 <grid>       ::= "GAME_GRID" "(" <numero> "," <numero> ")"
+<config_ux_opcional> ::= <config_ux> | <vacio>
+<config_ux> ::= <directiva_ux> | <bloque_accesibilidad> | <componente> | <directiva_ux> <config_ux> | <bloque_accesibilidad> <config_ux> | <componente> <config_ux>
+<directiva_ux> ::= <color_contraste> | <tipo_patron> | <multiplicador_tick> | <tamano_celda> | <audio_feedback> | <freq_scale> | <texto_grande> | <alerta_peligro> | <scanner_tablero>
+<color_contraste> ::= "COLOR_CONTRAST" ("DEFAULT" | "HIGH")
+<tipo_patron> ::= "PATTERN_TYPE" ("SOLID" | "STRIPES" | "DOTS" | "GRID")
+<multiplicador_tick> ::= "TICK_MULTIPLIER" <numero>
+<tamano_celda> ::= "CELL_SIZE" <numero>
+<audio_feedback> ::= "AUDIO_FEEDBACK" ("ON" | "OFF")
+<freq_scale> ::= "FREQ_SCALE" <numero> | "FREQ_SCALE" "=" <numero> "HZ"
+<texto_grande> ::= "TEXT_SIZE" <numero>
+<alerta_peligro> ::= "DANGER_ALERT" ("ON" | "OFF")
+<scanner_tablero> ::= "BOARD_SCANNER" ("ON" | "OFF")
+<bloque_accesibilidad> ::= "ACCESSIBILITY" <opciones_accesibilidad> "END"
+<opciones_accesibilidad> ::= <opcion_accesibilidad> | <opcion_accesibilidad> <opciones_accesibilidad>
+<opcion_accesibilidad> ::= "AUDIO_FEEDBACK" "=" ("ON" | "OFF") | "FREQ_SCALE" "=" <numero> "HZ" | "HIGH_CONTRAST" "=" ("ON" | "OFF") | "RENDER_MODE" "=" ("SOLID" | "PATTERN")
+<componente> ::= "COMPONENT" <identificador> "{" "color" ":" <color_id> "," "forma" ":" <tipo_forma> "," "textura" ":" <patron_id> "}"
+<tipo_forma> ::= "SQUARE" | "CIRCLE" | "TRIANGLE" | "CROSS"
+<patron_id> ::= "STRIPES" | "GRID" | "DOTS" | "SOLID"
+<color_id> ::= <identificador> | "#" <identificador>
 <definiciones> ::= <definicion_shape> | <definicion_shape> <definiciones>
 <eventos>    ::= <evento> | <evento> <eventos>
 
@@ -27,3 +46,4 @@
 <numero>        ::= <digito> | <digito> <numero>
 <letra>         ::= "A"..."Z" | "_"
 <digito>        ::= "0"..."9"
+<vacio>         ::= ""

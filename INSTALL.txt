@@ -1,91 +1,171 @@
 =============================================================
-      BrickScript: Requisitos de Instalacion y Ejecucion
+      BrickScript UX: Requisitos de Instalacion y Ejecucion
 =============================================================
 
-Este documento describe el software necesario y los pasos para compilar y ejecutar los juegos creados con el lenguaje BrickScript.
+Este documento resume lo necesario para ejecutar los juegos originales y los
+remakes inclusivos de BrickScript.
 
 
 -------------------------------------------------------------
-## 1. Requisitos de Software
+1. REQUISITOS
 -------------------------------------------------------------
 
-Este proyecto fue disenado para ser extremadamente ligero y compatible con sistemas operativos antiguos, cumpliendo con la restriccion de caber en un disquete.
+* Sistema operativo: Windows XP o superior.
+* Interprete: Python 2.7.
+* Tkinter: debe estar incluido en la instalacion de Python.
+* Librerias externas: ninguna.
 
-* **Sistema Operativo:** **Windows XP** o superior (Windows 7, 8, 10, 11).
-* **Interprete de Python:** Se requiere **Python 2.7**.
-    * **IMPORTANTE:** El codigo **NO** es compatible con Python 3 o superior.
-    * Durante la instalacion de Python 2.7, se recomienda seleccionar la opcion "Add python.exe to Path" para poder ejecutar comandos de python desde cualquier ubicacion.
-* **Dependencias:** **Ninguna.** El proyecto completo utiliza unicamente la libreria estandar de Python 2.7. No es necesario instalar paquetes o modulos adicionales.
+El audio usa winsound, que pertenece a la libreria estandar de Windows. Si no
+esta disponible, el juego sigue funcionando sin sonido.
 
 
 -------------------------------------------------------------
-## 2. Estructura de Archivos del Proyecto
+2. ESTRUCTURA
 -------------------------------------------------------------
 
-Para que los scripts funcionen correctamente, los archivos deben estar organizados de la siguiente manera:
+La carpeta final debe quedar asi:
 
-    C:\TPL\
+    Game\
     |
-    +--- compiler.py         (El compilador que traduce .brick a .json)
-    +--- runtime.py          (El motor que ejecuta los juegos .json)
-    +--- jugar.bat           (El script para compilar y jugar facilmente)
-    +--- README.txt          (Informacion general del lenguaje)
-    +--- REQUISITOS...txt    (Este archivo)
+    +--- compiler.py
+    +--- runtime.py
+    +--- jugar.bat
+    +--- README.txt
+    +--- INSTALL.txt
     |
-    \--- games\
-         +--- tetris.brick    (Codigo fuente del juego Tetris)
-         +--- snake.brick     (Codigo fuente del juego Snake)
-         \--- (Aqui se generaran los archivos .json)
+    +--- games\
+    |    +--- tetris.brick
+    |    +--- snake.brick
+    |    +--- tetris_remake.brick
+    |    +--- snake_remake.brick
+    |    \--- archivos .json generados
+    |
+    \--- gramaticas bnf\
+         +--- tetris.bnf
+         +--- snake.bnf
 
 
 -------------------------------------------------------------
-## 3. Como Compilar y Ejecutar un Juego
+3. EJECUCION RAPIDA
 -------------------------------------------------------------
 
-La forma mas sencilla de jugar es utilizando el script `jugar.bat`.
+Opcion mas sencilla:
 
-1.  **Abre la Consola de Comandos:**
-    * Ve a `Inicio > Ejecutar`, escribe `cmd.exe` y presiona Enter.
+1. Descomprimir el ZIP.
+2. Abrir la carpeta Game.
+3. Hacer doble clic en jugar.bat.
+4. Escribir el nombre del juego y pulsar Enter.
 
-2.  **Navega a la Carpeta del Proyecto:**
-    * Escribe el comando para cambiar de directorio. Por ejemplo:
-      ```
-      cd C:\tpl
-      ```
+Nombres disponibles:
 
-3.  **Ejecuta el Script `jugar.bat`:**
-    * Escribe `jugar` seguido del nombre del juego que deseas probar (sin la extension `.brick`).
+       tetris
+       snake
+       tetris_remake
+       snake_remake
 
-    * **Para jugar Snake:**
-        ```
-        .\jugar snake
-        ```
-    * **Para jugar Tetris:**
-        ```
-        .\jugar tetris
-        ```
+Opcion por consola:
 
-El script se encargara de llamar al **compilador** (`compiler.py`) para traducir el codigo `.brick` a un archivo `.json`. Si la compilacion es exitosa, automaticamente ejecutara el **motor de juego** (`runtime.py`) con el archivo `.json` recien creado.
+1. Abrir cmd.exe.
+
+2. Entrar a la carpeta Game donde se descomprimio el proyecto.
+
+       cd ruta\a\Game
+
+3. Ejecutar cualquiera de estos comandos:
+
+       jugar.bat tetris
+       jugar.bat snake
+       jugar.bat tetris_remake
+       jugar.bat snake_remake
+
+En PowerShell usar:
+
+       .\jugar.bat tetris_remake
+
+No hace falta configurar una ruta local para jugar.bat. El archivo detecta la
+carpeta donde se encuentra y busca los juegos dentro de games.
 
 
 -------------------------------------------------------------
-## 4. Solucion de Problemas Comunes
+4. PRUEBA DE RETROCOMPATIBILIDAD
 -------------------------------------------------------------
 
-* **Error: `'python' no se reconoce como un comando interno o externo...`**
-    * **Causa:** Python 2.7 no fue agregado al PATH del sistema durante su instalacion.
-    * **Solucion:** ¡No te preocupes! El script `jugar.bat` esta disenado para solucionar esto. Asume que Python esta instalado en `C:\Python27\`. Si lo instalaste en otra carpeta, simplemente abre `jugar.bat` con el Bloc de Notas y modifica la ruta `C:\Python27\python.exe` por la tuya.
+Primero ejecutar los originales:
 
-* **Error: `ImportError: No module named _curses`**
-    * **Causa:** Estas intentando ejecutar una version del `runtime.py` disenada para Linux o macOS.
-    * **Solucion:** Asegurate de tener la version final del `runtime.py` que hemos desarrollado, la cual utiliza el modulo `msvcrt` que es nativo de Windows y no requiere `curses`.
+       jugar tetris
+       jugar snake
 
-* **El juego no compila y muestra "ERROR DE COMPILACION"**
-    * **Causa:** Hay un error de sintaxis en el archivo `.brick` que modificaste.
-    * **Solucion:** Revisa cuidadosamente tu codigo `.brick` y comparalo con los ejemplos de `tetris.brick` y `snake.brick`. Asegurate de que todas las palabras clave esten bien escritas y que los parentesis y dos puntos esten en su lugar.
+Luego ejecutar los remakes:
+
+       jugar tetris_remake
+       jugar snake_remake
+
+Los originales no declaran ACCESSIBILITY ni COMPONENT. Deben compilar y abrir
+con el comportamiento base. Los remakes usan etiquetas UX y deben mostrar
+contraste alto, patrones, mensajes de estado, pausa, reinicio, ritmo ajustable
+desde pausa, senal visual de input bloqueado en Tetris y feedback sonoro
+cuando winsound este disponible.
 
 
+-------------------------------------------------------------
+5. PROBLEMAS COMUNES
+-------------------------------------------------------------
+
+Error: 'python' no se reconoce como comando
+
+* Causa: Python 2.7 no esta instalado o no esta en PATH.
+* Solucion: instalar Python 2.7 y verificar que funcione con py -2.7 o python.
+  jugar.bat tambien revisa C:\Python27 como ruta comun de respaldo.
+
+Error: No module named Tkinter
+
+* Causa: la instalacion de Python no incluye Tcl/Tk.
+* Solucion: reinstalar Python 2.7 con Tcl/Tk activado.
+
+ERROR DE COMPILACION
+
+* Causa probable: falta un END, una etiqueta esta mal escrita o el bloque
+  ACCESSIBILITY no esta cerrado.
+* Solucion: comparar con tetris_remake.brick o snake_remake.brick.
+
+Error: Contraste insuficiente en COMPONENT
+
+* Causa probable: el color definido para un componente no alcanza una relacion
+  minima de 3.0:1 frente al fondo del juego.
+* Solucion: usar un color mas claro, un color hexadecimal de mayor contraste
+  o activar COLOR_CONTRAST HIGH.
+
+El audio no suena
+
+* Causa probable: winsound no esta disponible o el sistema bloquea tonos.
+* Solucion: jugar normalmente. El audio es redundante, no obligatorio.
+
+No aparece flash al bloquear un input en Tetris
+
+* Causa: se implemento una advertencia visual estatica y temporal, no un flash
+  intermitente.
+* Solucion aplicada: el borde y el texto rojo indican que el movimiento o la
+  rotacion no fueron validos sin usar destellos repetidos.
+
+El escaner de Tetris no emite paneo estereo
+
+* Causa: winsound no permite controlar balance izquierdo/derecho sin librerias
+  externas.
+* Solucion aplicada: se usan tonos graves y agudos para orientar la lectura.
 
 
+-------------------------------------------------------------
+6. REPLICACION MINIMA
+-------------------------------------------------------------
 
+Para crear otra variante inclusiva:
 
+1. Copiar un .brick remake dentro de games.
+2. Cambiar TICK_MULTIPLIER, CELL_SIZE o PATTERN_TYPE.
+3. Definir COMPONENT si se necesita otra forma o textura.
+4. Ejecutar jugar con el nuevo nombre del archivo.
+
+Ejemplo:
+
+       copy games\snake_remake.brick games\snake_prueba.brick
+       jugar.bat snake_prueba
